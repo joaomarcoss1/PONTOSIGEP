@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ponto Digital SIGEP - Sistema de Ponto para Professores</title>
+    <meta name="description" content="Sistema de ponto digital para professores do SIGEP. Registre aulas, gere relatórios e controle pagamentos.">
+    <meta name="theme-color" content="#1e3a6e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ponto SIGEP" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // SIGEP Conecta é um app instalável separado do Ponto Digital: troca manifesto, ícone e título
+      // antes de o navegador avaliar a instalação (precisa rodar no <head>, antes do bundle).
+      (function () {
+        if (!/^\/(conecta|central)(\/|$)/.test(location.pathname)) return;
+        var q = function (s) { return document.querySelector(s); };
+        q('link[rel="manifest"]').setAttribute('href', '/conecta.webmanifest');
+        q('link[rel="apple-touch-icon"]').setAttribute('href', '/icons/conecta-180.png');
+        q('meta[name="apple-mobile-web-app-title"]').setAttribute('content', 'SIGEP Conecta');
+        q('meta[name="theme-color"]').setAttribute('content', '#0b1f3f');
+        document.title = 'SIGEP Conecta';
+      })();
+    </script>
+
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ponto Digital SIGEP - Sistema de Ponto para Professores">
+  <meta name="twitter:title" content="Ponto Digital SIGEP - Sistema de Ponto para Professores">
+  <meta property="og:description" content="Sistema de ponto digital para professores do SIGEP. Registre aulas, gere relatórios e controle pagamentos.">
+  <meta name="twitter:description" content="Sistema de ponto digital para professores do SIGEP. Registre aulas, gere relatórios e controle pagamentos.">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c8baa6ce-4bc3-48cd-8bb1-39a7f922d697/id-preview-9a0b2cca--21836077-d07e-4172-8863-efbe806e74c1.lovable.app-1775621411238.png">
+  <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c8baa6ce-4bc3-48cd-8bb1-39a7f922d697/id-preview-9a0b2cca--21836077-d07e-4172-8863-efbe806e74c1.lovable.app-1775621411238.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+  <body>
+    <!-- Tela de abertura estática: aparece na hora, enquanto o app baixa (o React a remove). -->
+    <div id="carregando-inicial" role="status" aria-label="Carregando">
+      <style>
+        #carregando-inicial{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;
+          background:radial-gradient(60% 50% at 50% 45%,#16305c 0%,#081A36 72%);color:#fff;transition:opacity .35s ease;
+          font-family:'Source Serif 4',Georgia,serif;text-align:center;padding:24px}
+        #carregando-inicial svg{height:clamp(6.5rem,22vw,10rem);width:auto;filter:drop-shadow(0 20px 45px rgba(0,0,0,.4))}
+        #carregando-inicial .k{margin-top:clamp(1.5rem,5vw,2.25rem);font:600 clamp(.65rem,2.6vw,.78rem)/1 system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+        #carregando-inicial .n{margin-top:.4rem;font-weight:700;font-size:clamp(2rem,9vw,3.4rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+        #carregando-inicial .n span{color:#c9d3de}
+        #carregando-inicial .b{margin-top:clamp(1.75rem,6vw,2.5rem);width:clamp(7rem,32vw,11rem);height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+        #carregando-inicial .b i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#b4c0ce,#9fb3c8,#7fb8e6);animation:ci 1.2s ease-in-out infinite}
+        @keyframes ci{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+        @media (prefers-reduced-motion:reduce){#carregando-inicial .b i{animation:none;width:100%}}
+      </style>
+      <svg viewBox="10 -26 94 152" aria-hidden="true"><path d="M14.8,41.3 L51.8,11.8 L64.6,-22.5 L34.4,-1.7 Z" fill="#1F5FA8"/><path d="M17.9,45.2 L64.1,34.9 L90.7,9.7 L54.4,15.1 Z" fill="#3B82C4"/><path d="M19.0,50.0 L65.0,61.0 L100.0,50.0 L65.0,39.0 Z" fill="#7FB8E6"/><path d="M17.9,54.8 L54.4,84.9 L90.7,90.3 L64.1,65.1 Z" fill="#B4C0CE"/><path d="M14.8,58.7 L34.4,101.7 L64.6,122.5 L51.8,88.2 Z" fill="#D5DCE4"/></svg>
+      <div class="k">Sistema de Gestão</div>
+      <div class="n">SIGEP <span id="carregando-produto">Conecta</span></div>
+      <div class="b"><i></i></div>
+      <script>if(!/^\/(conecta|central)/.test(location.pathname))document.getElementById('carregando-produto').textContent='Ponto Digital';</script>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
